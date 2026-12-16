@@ -1,9 +1,13 @@
 'use client'
 import React from 'react'
 import { motion } from "motion/react"
-import { PersonCycling, ShoppingBasket } from 'lucide-react'
+import { ArrowRight, PersonCycling, ShoppingBasket } from 'lucide-react'
 
-function Welcome() {
+type propTypes={
+nextStep:(s:number)=>void
+}
+
+function Welcome({nextStep} : propTypes) {
     return (
         <div className='flex flex-col items-center justify-center min-h-screen text-center p-6'>
             <motion.div
@@ -61,6 +65,25 @@ Your one stop destination for fresh groceries, organic product and daily essenti
                 <PersonCycling className='w-24 h-24 md:w-32 md:h-32 text-orange-500 drop-shadow-md'/>
 
             </motion.div>
+            <motion.button
+             initial={{
+                    opacity: 0,
+                    y: 20
+                }}
+                animate={{
+                    opacity: 1,
+                    y: 0
+                }}
+                transition={{
+                    duration: 0.6,
+                    delay:0.6
+                }}
+                className='inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-2xl shadow-md transition-all duration-200 mt-10 cursor-pointer'
+                onClick={()=>nextStep(2)}
+            >
+                Next
+                <ArrowRight />
+            </motion.button>
 
         </div>
     )

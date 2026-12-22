@@ -1,7 +1,7 @@
 import NextAuth from "next-auth"
 import Credentials from "next-auth/providers/credentials"
-import connectDb from "./lib/db"
-import User from "./models/user.model"
+import connectDb from "../lib/db"
+import User from "./user.model"
 import bcrypt from "bcryptjs"
 
 export const { handlers, signIn, signOut, auth } = NextAuth({

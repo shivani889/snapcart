@@ -1,10 +1,12 @@
 'use client'
 import { ArrowLeft, EyeOff, EyeIcon, Leaf, Lock, Mail, User, LogIn, Loader2, Loader } from "lucide-react";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import Image from "next/image";
 import googleImage from "@/assets/google.png"
 import axios from "axios";
+import { useRouter } from "next/navigation";
+import { signIn, useSession } from "next-auth/react";
 
  
 export default function Login() {
@@ -13,6 +15,21 @@ export default function Login() {
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setloading] = useState(false)
+  const router =useRouter()
+  const session = useSession()
+  console.log(session)
+  const handleLogin=async (e:FormEvent) => {
+    e.preventDefault()
+    setloading(true)
+    try {
+      await signIn("credentials",{
+        email,password
+      })
+      setloading(false)
+    } catch (error) {
+     console.log(error)
+    }
+  }
   
   return (
     <div className="flex flex-col items-center justify-center min-h-screen px-6 py-10 bg-white relative">
@@ -32,7 +49,7 @@ export default function Login() {
         className="text-4xl font-extrabold text-green-700 mb-2">Welcome Back</motion.h1>
       <p className="text-gray-600 mb-8 flex items-center gap-2">Login to Snapcart <Leaf className="w-5 h-5 text-green-600" /></p>
       <motion.form
-      
+      onSubmit={handleLogin}
         initial={{
           opacity: 0
         }}
@@ -69,7 +86,7 @@ export default function Login() {
                 ? "bg-green-600 hover:bg-green-700 text-white cursor-pointer"
                 : "bg-gray-300 text-gray-500 cursor-not-allowed"
               }`}>
-                {loading?<Loader2 className="w-5 h-5 animate-spin"/>:"Register"}
+                {loading?<Loader2 className="w-5 h-5 animate-spin"/>:"Login"}
               
             </button>
           })()
@@ -85,7 +102,7 @@ export default function Login() {
           Continue With Google
         </button>
       </motion.form>
-      <p className="text-gray-600 mt-6 text-sm flex items-center gap-1">Want to create an account? <LogIn className="w-4 h-4" /> <span className="text-green-600">Sign up</span></p>
+      <p className="text-gray-600 mt-6 text-sm flex items-center gap-1" onClick={()=>router.push("/register")}>Want to create an account? <LogIn className="w-4 h-4" /> <span className="text-green-600">Sign up</span></p>
     </div>
   );
 }

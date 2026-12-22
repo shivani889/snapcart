@@ -5,8 +5,9 @@ _id:mongoose.Types.ObjectId
   name:string
   email:string
   password:string
-  mobile?:String
+  mobile?:string
   role: "user"| "admin" | "deliveryBoy"
+  image?:string
 }
 
 const userSchema= new mongoose.Schema<IUser>({
@@ -31,8 +32,10 @@ role:{
     type:String,
     enum:["user", "deliveryBoy", "admin"],
     default:"user"
+},
+image:{
+    type:String
 }
-
 }, { timestamps: true })
 
 const User =mongoose.models.User || mongoose.model("User", userSchema)

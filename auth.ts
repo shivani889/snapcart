@@ -1,8 +1,9 @@
 import NextAuth from "next-auth"
 import Credentials from "next-auth/providers/credentials"
-import connectDb from "../lib/db"
-import User from "./user.model"
+import connectDb from "./lib/db"
+import User from "./models/user.model"
 import bcrypt from "bcryptjs"
+import Google from "next-auth/providers/google"
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
     providers: [
@@ -33,6 +34,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 }
                 
             },
+        }),
+        Google({
+            clientId:"",
+            clientSecret:""
         })
 
     ],

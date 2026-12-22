@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
  
 import "./globals.css";
-import Provider from "@/models/Provider";
+import Provider from "@/Provider";
 
 export const metadata: Metadata = {
   title: "Snapcart | 10 mins grocery delivery app",

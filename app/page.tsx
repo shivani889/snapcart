@@ -3,6 +3,7 @@ import connectDb from "@/lib/db";
 import User from "@/models/user.model";
 import { redirect } from "next/navigation";
 import EditRoleMobile from "@/components/EditRoleMobile"; 
+import Nav from "@/components/Nav";
 
 async function Home() {
   await connectDb()
@@ -16,11 +17,12 @@ async function Home() {
   if (inCompleteProfile) {
     return <EditRoleMobile />  
   }
+
+  const plainUser = JSON.parse(JSON.stringify(user))
   return (
-    <div>
-      <h1>Welcome to Snapcart</h1>
-      <p>Your one-stop shop for all your needs!</p>
-    </div>
+    <>
+      <Nav user={plainUser} />
+    </>
   );
 }
 

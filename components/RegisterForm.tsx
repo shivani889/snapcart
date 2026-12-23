@@ -26,10 +26,11 @@ export default function RegisterForm({ previousStep }: propTypes) {
       })
       router.push("/login")
       setloading(false)
-    } catch (error) {
-      console.log(error)
-      setloading(false)
-    }
+    } catch (error: any) {
+  console.log("SERVER NE KAHA:", error.response?.data)
+  alert(JSON.stringify(error.response?.data))
+  setloading(false)
+}
   }
   return (
     <div className="flex flex-col items-center justify-center min-h-screen px-6 py-10 bg-white relative">

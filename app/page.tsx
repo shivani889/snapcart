@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import connectDb from "@/lib/db";
 import User from "@/models/user.model";
 import { redirect } from "next/navigation";
+import EditRoleMobile from "@/components/EditRoleMobile"; 
 
 async function Home() {
   await connectDb()
@@ -13,7 +14,7 @@ async function Home() {
 
   const inCompleteProfile = !user.mobile || !user.role ||( !user.mobile && user.role =="user")
   if (inCompleteProfile) {
-    redirect("/EditRoleMobile")
+    return <EditRoleMobile />  
   }
   return (
     <div>

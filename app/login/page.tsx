@@ -18,20 +18,21 @@ export default function Login() {
   const router =useRouter()
   const session = useSession()
   console.log(session)
-  const handleLogin=async (e:FormEvent) => {
-    e.preventDefault()
-    setloading(true)
-    try {
-      await signIn("credentials",{
-        email,password
-      })
-      router.push("/")
-      setloading(false)
-    } catch (error) {
-     console.log(error)
-    }
+const handleLogin = async (e: FormEvent) => {
+  e.preventDefault()
+  setloading(true)
+
+  const res = await signIn("credentials", { email, password, redirect: false })
+
+  if (res?.error) {
+    setloading(false)
+    alert("Email ya password galat hai")
+    return
   }
+
   
+  window.location.assign("/")
+}
   return (
     <div className="flex flex-col items-center justify-center min-h-screen px-6 py-10 bg-white relative">
        

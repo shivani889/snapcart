@@ -20,7 +20,7 @@ function Nav({ user }: { user: IUser }) {
     const [open, setOpen] = useState(false)
     const profileDropDown = useRef<HTMLDivElement>(null)
     const [searchBarOpen, setSearchBarOpen] = useState(false)
-    const[menuOpen,setMenuOpen] = useState(false)
+    const [menuOpen, setMenuOpen] = useState(false)
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (profileDropDown.current && !profileDropDown.current.contains(event.target as Node)) {
@@ -33,13 +33,44 @@ function Nav({ user }: { user: IUser }) {
         }
     }, [])
 
-    const sideBar =menuOpen?createPortal(
-<AnimatePresence>
-<motion.div>
-
-</motion.div>
-</AnimatePresence>,document.body
-    ):null
+    const sideBar = menuOpen ? createPortal(
+        <AnimatePresence>
+            <motion.div
+                initial={{ x: -100, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: 100 }}
+                transition={{ duration: 0.4 }}
+                className='fixed top-0 left-0 h-full w-[75%] sm:w-[60%] z-[9999] bg-linear-to-b from-green-800/90 via-green-700/80 to-green-900/90 backdrop-blur-xl border-r border-green-400/20 shadow-[0_0_50px_-10px_rgba(0,255,100,0.3)] flex flex-col p-6 text-white'
+            >
+                <div className="flex justify-between items-center mb-2">
+                    <h1 className="font-extrabold text-xl tracking-wide text-white/90">Admin Dashboard</h1>
+                    <button className="text-white/80 hover:text-red-400 text-2xl font-bold transition" onClick={() => setMenuOpen(false)}><X /></button>
+                </div>
+                <div className="flex items-center gap-3 p-3 mt-3 rounded-xl bg-white/10 hover:bg-white/100 transition-all shadow-inner">
+                    <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-green-400/60 shadow-lg flex justify-center items-center">
+                        {user.image ? <Image src={user.image} alt='user' fill className='object-cover rounded-full' /> : <User />}
+                    </div>
+                    <div>
+                        <h2 className="text-lg font-semibold text-white">{user.name}</h2>
+                        <p className="text-xs text-green-200 capitalize tracking-wide">{user.role}</p>
+                    </div>
+                </div>
+                <div className="flex flex-col gap-4 mt-4">
+                     <Link href={""} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><PlusCircle className="w-5 h-5" />
+                            Add Grocery</Link>
+                        <Link href={""} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><Boxes className="w-5 h-5" />View Grocery</Link>
+                        <Link href={""} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><ClipboardList className="w-5 h-5" />Manage Order</Link>
+                </div>
+                <div className="my-5 border-t border-white/20"></div>
+                <div className="flex items-center gap-2  cursor-pointer font-semibold text-red-300" onClick={async () => {
+        await signOut({ redirect: false })
+        window.location.assign("/login")
+    }}>
+                    <LogOut className="w-5 h-5 "/> Logout
+                </div>
+            </motion.div>
+        </AnimatePresence>, document.body
+    ) : null
 
     return (
         <div className='w-[95%] fixed top-4 left-1/2 -translate-x-1/2 bg-linear-to-r from-green-500 to-green-700 rounded-2xl shadow-lg shadow-black/30 flex justify-between items-center h-20 px-4 md:px-8 z-50'>
@@ -67,8 +98,8 @@ function Nav({ user }: { user: IUser }) {
                         <Link href={""} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><Boxes className="w-5 h-5" />View Grocery</Link>
                         <Link href={""} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><ClipboardList className="w-5 h-5" />Manage Order</Link>
                     </div>
-                    <div className="md:hidden bg-white rounded-full w-10 h-10 flex items-center justify-center shadow-md" onClick={()=>setMenuOpen(prev=>!prev)}>
-                        <Menu className='text-green-600 w-6 h-6'/>
+                    <div className="md:hidden bg-white rounded-full w-10 h-10 flex items-center justify-center shadow-md" onClick={() => setMenuOpen(prev => !prev)}>
+                        <Menu className='text-green-600 w-6 h-6' />
                     </div>
                 </>}
 
@@ -94,8 +125,8 @@ function Nav({ user }: { user: IUser }) {
                                         <p className='text-sm text-gray-500 capitalize'>{user.role}</p>
                                     </div>
                                 </div>
-                                {user.role=="user" && <Link href={""} className='flex items-center gap-2 px-3 py-3 hover:bg-green-50 rounded-lg text-gray-700 font-medium' onClick={() => setOpen(false)}><Package className='w-5 h-5 text-green-500' />My Order</Link>}
-                                
+                                {user.role == "user" && <Link href={""} className='flex items-center gap-2 px-3 py-3 hover:bg-green-50 rounded-lg text-gray-700 font-medium' onClick={() => setOpen(false)}><Package className='w-5 h-5 text-green-500' />My Order</Link>}
+
                                 <button className='flex items-center gap-2 w-full text-left px-3 py-3 hover:bg-red-50 rounded-lg text-gray-700 font-medium'
                                     onClick={async () => {
                                         setOpen(false)

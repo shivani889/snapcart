@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { Bike, User, UserCog,ArrowRight } from 'lucide-react'
 import axios from 'axios'
 import { useRouter } from 'next/navigation'
+import { useSession } from 'next-auth/react'
  
 function EditRoleMobile() {
   const [roles, setRoles] = useState([
@@ -13,6 +14,7 @@ function EditRoleMobile() {
   ])
   const [selectedRole, setSelectedRole] = useState("")
   const [mobileNumber, setMobileNumber] = useState("")
+  const{update} = useSession()
   const router = useRouter()
   const handleEdit=async() => {
     try{
@@ -20,6 +22,7 @@ function EditRoleMobile() {
         role:selectedRole,
         mobile: mobileNumber
       })
+      await update({ role: selectedRole })
      router.push("/")
 
     }

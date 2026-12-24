@@ -20,9 +20,10 @@ export async function proxy(req: NextRequest) {
     const loginUrl = new URL("/login", baseUrl);
     loginUrl.searchParams.set("callbackUrl", pathname + search);
     return NextResponse.redirect(loginUrl);
+   
 }
 
-const role = token.role
+
 
 export const config = {
     matcher: ['/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)'],

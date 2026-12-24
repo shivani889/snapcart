@@ -56,7 +56,7 @@ function Nav({ user }: { user: IUser }) {
                     </div>
                 </div>
                 <div className="flex flex-col gap-4 mt-4">
-                     <Link href={""} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><PlusCircle className="w-5 h-5" />
+                     <Link href={"/admin/add-grocery"} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><PlusCircle className="w-5 h-5" />
                             Add Grocery</Link>
                         <Link href={""} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><Boxes className="w-5 h-5" />View Grocery</Link>
                         <Link href={""} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><ClipboardList className="w-5 h-5" />Manage Order</Link>
@@ -93,7 +93,7 @@ function Nav({ user }: { user: IUser }) {
 
                 {user.role == "admin" && <>
                     <div className="hidden md:flex items-center gap-4">
-                        <Link href={""} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><PlusCircle className="w-5 h-5" />
+                        <Link href={"/admin/add-grocery"} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><PlusCircle className="w-5 h-5" />
                             Add Grocery</Link>
                         <Link href={""} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><Boxes className="w-5 h-5" />View Grocery</Link>
                         <Link href={""} className="flex items-center gap-2 bg-white/15 text-white font-semibold px-4 py-2 rounded-full border border-white/40 hover:bg-white hover:text-green-700 active:scale-95 transition-all"><ClipboardList className="w-5 h-5" />Manage Order</Link>

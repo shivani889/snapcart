@@ -26,7 +26,11 @@ const grocerySchema = new mongoose.Schema<IGrocery>({
         "Baby Care",
     ] ,required: true },
     price: { type: String, required: true },
-    unit: { type: String, required: true },
+    unit: { type: String,
+        enum:[
+       "kg","g","leter","ml","piece","pack"
+    ], 
+    required: true },
     immage: { type: String, required: true },
 }, {
     timestamps: true,

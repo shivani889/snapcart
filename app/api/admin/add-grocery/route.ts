@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
             category,
             price,
             unit,
-            image: imageUrl || '',
+            image: imageUrl,
         });
         return NextResponse.json({ message: 'Grocery added successfully', grocery }, { status: 200 });
     } catch (error) {
